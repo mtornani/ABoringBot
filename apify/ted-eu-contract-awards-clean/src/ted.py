@@ -123,13 +123,17 @@ def clean(raw):
                 framework_agreement=fa, lot_alignment="direct" if k == 1 or aligned else "ambiguous",
                 completeness=ev, is_complete=ev == "complete", outlier=bool(flags), outlier_flags=flags,
                 retrieved_at=n.get("_retrieved_at"), source=ATTRIBUTION, licence=LICENCE))
+    return flag_same_value(rows)
+
+def flag_same_value(rows):
+    """Flag rows whose awarded EUR value (>= 1 M) is shared by a different (notice, winner)."""
     big = {}
     for r in rows:
         x = r["awarded_value_eur"]
         if x is not None and x >= 1_000_000: big.setdefault(x, set()).add((r["notice_id"], r["winner"]))
     for r in rows:
         x = r["awarded_value_eur"]
-        if x is not None and len(big.get(x, ())) > 1:
+        if x is not None and len(big.get(x, ())) > 1 and "same_value_other_winner" not in r["outlier_flags"]:
             r["outlier_flags"].append("same_value_other_winner"); r["outlier"] = True
     return rows
 
@@ -155,6 +159,13 @@ def run(inp, log=print):
     f, t = resolve_dates(inp)
     log(f"Query: countries={countries} cpv={cpvs} dates={f}..{t}")
     rows = clean(fetch(countries, cpvs, f, t, log, inp.get("maxNotices")))
+    if inp.get("convertToEur", True):
+        try:
+            from . import fx as _fx
+        except ImportError:
+            import fx as _fx
+        _fx.convert_rows(rows, _fx.EcbRates(cache_dir=inp.get("fxCacheDir")))
+        flag_same_value(rows)
     mv = inp.get("minValue")
     if mv: rows = [r for r in rows if r["awarded_value_eur"] is not None and r["awarded_value_eur"] >= mv]
     if inp.get("excludeFrameworkAgreements", True): rows = [r for r in rows if not r["framework_agreement"]]

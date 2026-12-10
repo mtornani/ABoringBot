@@ -6,11 +6,11 @@ Tutto ciò che è pubblico è in questa PR come file. Pubblica solo Mirko.
 Cosa cambia rispetto al sito live (stessa grafica):
 - Il form email morto sparisce. Al suo posto due pulsanti: «Run it on Apify» e «Download the sample (CSV)».
 - La pagina Prezzi dice il prezzo vero: $3,00 ogni 1.000 righe + $0,00005 per avvio, fatturato da Apify, senza abbonamento, con `onlyCompleteRows` per pagare solo le righe complete.
-- Riga di copertura con numeri veri del 10/12: 123 righe complete, Italia e Germania, 24/11–9/12, EUR 262,9 M.
+- Riga di copertura con numeri veri del 10/12: 155 righe complete (Germania 101, Polonia 32, Italia 22), 24/11–9/12, EUR 276,0 M, di cui 32 convertite da PLN.
 - Sezione agenti: API Apify, server MCP, pagamento senza account via Agent General Interface (sperimentale).
 - Dati strutturati schema.org `Dataset` con i due file scaricabili; sitemap con 4 URL; llms.txt riscritto con prodotto, prezzo, esempio di chiamata, campi e regole di evidenza.
-- Campioni: `samples/awards_sample.csv` e `.json`, 123 righe complete senza anomalie, ciascuna con link TED, data di lettura, fonte e licenza.
-- Nel copy non compaiono «gratis» né «senza impegno». I blocchi «Evidence» e la tabella di esempio sono rimasti come nel sito live, con i numeri del 20/10 (da aggiornare in un secondo momento).
+- Campioni: `samples/awards_sample.csv` e `.json`, 155 righe complete senza anomalie, con le righe convertite in EUR, ciascuna con link TED, data di lettura, fonte e licenza.
+- Nel copy non compaiono «gratis» né «senza impegno». I blocchi «Evidence», la tabella di esempio e il record in evidenza sono aggiornati con dati reali del 10/12 (vedi PUBBLICA.md).
 
 Per pubblicare (lo fa Mirko): copiare `site-proposta/public` sopra `deploy/public` e lanciare il solito deploy Cloudflare del progetto `aboringbot`. Poi in Search Console inviare la nuova sitemap.
 

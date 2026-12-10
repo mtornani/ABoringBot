@@ -387,7 +387,7 @@ Usually a data-entry error by the buyer (for example an estimate in the wrong un
 The buyer published a placeholder (`-1`, `0`, `0.01` or `1`) instead of the value. In a 30-day test on German IT services (CPV 72, 26 November 2026), 7 of 21 rows that looked complete had a placeholder value or bid count; they are now `null`, flagged in `outlier_flags`, and no longer returned when `onlyCompleteRows` is on. Open the `url` to check the notice.
 
 ### Are non-EUR values converted?
-No. They stay in `awarded_value` / `awarded_currency`; the `*_eur` fields remain `null`.
+Yes, by default. A value in another currency (for example PLN) is converted to EUR with the ECB euro reference rate of the award day (the contract conclusion date). If the notice has no award date, the publication date is used and the row is flagged `fx_date_is_publication_date`. If that day has no ECB rate (weekend, TARGET holiday), the last previous day with a rate is used. The original value stays in `awarded_value` / `awarded_currency`. Each converted row also carries `fx_rate` (units of the currency for 1 EUR), `fx_rate_date`, `fx_date_basis` (`award_date` or `publication_date`) and `fx_source`. If no rate can be found, the EUR value stays `null` and the row is flagged `fx_rate_unavailable_awarded` or `fx_rate_unavailable_estimated`. Set `convertToEur: false` in the input to switch the conversion off. Rates come from the ECB Data Portal (data-api.ecb.europa.eu) and are cached per currency.
 
 ## Need another country, sector or format?
 

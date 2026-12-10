@@ -10,6 +10,7 @@
     "dateTo": {"title": "Date to (publication)", "type": "string", "editor": "datepicker", "description": "YYYY-MM-DD. Defaults to today."},
     "minValue": {"title": "Minimum awarded value (EUR)", "type": "integer", "description": "Keep only rows with an awarded value in EUR at or above this amount. Rows without a EUR value are dropped when set.", "minimum": 0},
     "excludeFrameworkAgreements": {"title": "Exclude framework agreements", "type": "boolean", "description": "Framework 'values' are ceilings, not real spend; excluded by default.", "default": true},
+    "convertToEur": {"title": "Convert non-EUR values to EUR", "type": "boolean", "description": "Convert values in other currencies (for example PLN) to EUR with the ECB euro reference rate of the award day. The original value, currency, rate, rate date and source stay on the row (fx_* fields).", "default": true},
     "onlyCompleteRows": {"title": "Only complete rows", "type": "boolean", "description": "Keep only rows with winner, EUR awarded value and number of bids.", "default": false},
     "maxNotices": {"title": "Max notices (safety cap)", "type": "integer", "description": "Optional cap on notices fetched from TED.", "minimum": 1}
   },

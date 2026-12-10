@@ -12,3 +12,5 @@ config/local.toml
 *.local.json
 __pycache__/
 node_modules/
+cache/
+fx_cache/
