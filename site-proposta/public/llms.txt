@@ -23,14 +23,14 @@ countries (ISO-2 or ISO-3 of the buyer), cpvPrefixes (2 to 8 digits), lastNDays 
 
 ## Output fields
 
-notice_id, url, row, rows_in_notice, country, cpv_division, buyer, winner, awarded_value, awarded_currency, awarded_value_eur, estimated_value, estimated_currency, estimated_value_eur, fx_rate, fx_rate_date, fx_date_basis, fx_source, discount_pct, tenders_received, publication_date, award_date, framework_agreement, lot_alignment, completeness (complete, partial, minimal), is_complete, outlier, outlier_flags, retrieved_at, source, licence.
+notice_id, url, row, rows_in_notice, country, cpv_division, buyer, winner, awarded_value, awarded_currency, awarded_value_eur, estimated_value, estimated_currency, estimated_value_eur, fx_rate, fx_rate_date, fx_date_basis, fx_source (sample files only; not in the Apify Actor output yet), discount_pct, tenders_received, publication_date, award_date, framework_agreement, lot_alignment, completeness (complete, partial, minimal), is_complete, outlier, outlier_flags, retrieved_at, source, licence.
 
 ## Evidence rules
 
 - Every row has the TED notice URL, the publication date and the retrieval time (UTC).
 - A value that cannot be matched safely to a lot is left null (lot_alignment: ambiguous), never guessed.
 - Placeholder values (awarded or estimated value of 1 EUR or less, negative bid counts) are nulled and flagged.
-- Non-EUR values are converted to EUR with the ECB euro reference rate of the award day (publication day if the notice has no award date; last previous day with a rate if that day has none). The original value and currency stay in awarded_value / awarded_currency. Each converted row carries fx_rate, fx_rate_date, fx_date_basis and fx_source. If no rate is found the EUR value stays null and the row is flagged fx_rate_unavailable_*.
+- Downloadable sample only: non-EUR values are converted to EUR with the ECB euro reference rate of the award day (publication day if the notice has no award date; last previous day with a rate if that day has none). The original value and currency stay in awarded_value / awarded_currency. Each converted row carries fx_rate, fx_rate_date, fx_date_basis and fx_source. If no rate is found the EUR value stays null and the row is flagged fx_rate_unavailable_*. The Actor currently published on Apify does not convert currencies: non-EUR values stay in awarded_value / awarded_currency and the *_eur fields stay null.
 - Framework agreements are excluded by default: their value is a ceiling, not a price.
 
 ## Pages
