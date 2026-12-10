@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "EU contract award rows (TED)",
+  "description": "One row per awarded lot in the default dataset. Source: TED, European Union; modified from the original.",
+  "type": "object",
+  "properties": {
+    "overview": {"type": "string", "title": "Awards overview", "description": "All award rows, Overview view selected.", "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"},
+    "competition": {"type": "string", "title": "Competition & discount", "description": "Bids, discount %, outlier flags, framework/lot alignment.", "template": "{{links.apiDefaultDatasetUrl}}/items?view=competition"},
+    "provenance": {"type": "string", "title": "Provenance", "description": "TED URL, dates, retrieved_at, source and licence.", "template": "{{links.apiDefaultDatasetUrl}}/items?view=provenance"}
+  }
+}

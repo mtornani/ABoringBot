@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Awards overview",
+      "transformation": {"fields": ["notice_id", "url", "country", "buyer", "winner", "awarded_value_eur", "estimated_value_eur", "discount_pct", "tenders_received", "publication_date", "completeness", "outlier"]},
+      "display": {"component": "table", "properties": {
+        "url": {"label": "TED link", "format": "link"},
+        "awarded_value_eur": {"label": "Awarded (EUR)", "format": "number"},
+        "estimated_value_eur": {"label": "Estimated (EUR)", "format": "number"},
+        "discount_pct": {"label": "Discount %", "format": "number"},
+        "tenders_received": {"label": "Bids", "format": "number"},
+        "publication_date": {"label": "Published", "format": "date"},
+        "outlier": {"label": "Outlier", "format": "boolean"}}}
+    },
+    "competition": {
+      "title": "Competition & discount",
+      "transformation": {"fields": ["notice_id", "buyer", "winner", "cpv_division", "tenders_received", "discount_pct", "outlier_flags", "framework_agreement", "lot_alignment"]},
+      "display": {"component": "table", "properties": {"tenders_received": {"label": "Bids", "format": "number"}, "discount_pct": {"label": "Discount %", "format": "number"}}}
+    },
+    "provenance": {
+      "title": "Provenance",
+      "transformation": {"fields": ["notice_id", "url", "publication_date", "award_date", "retrieved_at", "source", "licence"]},
+      "display": {"component": "table", "properties": {"url": {"format": "link"}, "retrieved_at": {"label": "Retrieved at (UTC)", "format": "text"}}}
+    }
+  }
+}

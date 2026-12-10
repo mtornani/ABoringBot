@@ -1,0 +1,9 @@
+.venv
+__pycache__
+storage
+*.pyc
+test_output.json
+test_local.py
+PRICING.md
+competitors_ted.csv
+icon.png

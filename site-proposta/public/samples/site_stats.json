@@ -1,0 +1,63 @@
+{
+ "window_input": {
+  "countries": [
+   "IT",
+   "ES",
+   "DE",
+   "PL"
+  ],
+  "cpvPrefixes": [
+   "45",
+   "72"
+  ],
+  "excludeFrameworkAgreements": true,
+  "fxCacheDir": "/workspace/aboringbot/ABoringBot/tools/../cache/fx",
+  "dateFrom": "2026-11-24",
+  "dateTo": "2026-12-09"
+ },
+ "rows": 2077,
+ "notices": 1647,
+ "complete": 169,
+ "with_eur_value": 1286,
+ "with_bids": 225,
+ "converted_to_eur": 290,
+ "by_country": {
+  "DEU": {
+   "rows": 1352,
+   "complete": 102,
+   "with_eur_value": 762,
+   "with_bids": 137,
+   "converted_to_eur": 0
+  },
+  "ESP": {
+   "rows": 240,
+   "complete": 0,
+   "with_eur_value": 183,
+   "with_bids": 9,
+   "converted_to_eur": 0
+  },
+  "ITA": {
+   "rows": 106,
+   "complete": 32,
+   "with_eur_value": 60,
+   "with_bids": 36,
+   "converted_to_eur": 0
+  },
+  "POL": {
+   "rows": 379,
+   "complete": 35,
+   "with_eur_value": 281,
+   "with_bids": 43,
+   "converted_to_eur": 290
+  }
+ },
+ "sample_rows": 155,
+ "sample_by_country": {
+  "DEU": 101,
+  "ITA": 22,
+  "POL": 32
+ },
+ "sample_converted_rows": 32,
+ "sample_awarded_eur_sum": 276042547.42,
+ "generated_at_utc": "2026-12-10T09:11:34+00:00"
+}

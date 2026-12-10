@@ -120,6 +120,15 @@ Fresh run: about 7-15 minutes (Transfermarkt answers slowly; ~100 pages). Re-run
 
 Old Cloudflare Worker scaffold: moved to `legacy/`, not used.
 
+## EU tender awards (TED) service
+
+A second service lives in this repo: clean, dated, verifiable EU contract-award rows from TED, sold pay-per-row as an Apify Actor.
+
+- Actor code: [apify/ted-eu-contract-awards-clean](apify/ted-eu-contract-awards-clean), tests in `tests/test_ted_actor.py`.
+- Store page: https://apify.com/mirkotornani/ted-eu-contract-awards-clean
+- Proposed site, samples and llms.txt (not deployed): [site-proposta/public](site-proposta/public).
+- Sales-path audit, channels and decisions: [docs/vendita](docs/vendita).
+
 ## Owner
 
 Mirko Tornani, San Marino. Former youth coach (15 years), UEFA B and C licences, scout.

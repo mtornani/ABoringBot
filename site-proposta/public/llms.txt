@@ -1,0 +1,44 @@
+# ABoringBot
+
+> ABoringBot turns one source of messy public data into clean, dated, verifiable records. First service: EU public-tender awards from TED (Tenders Electronic Daily): buyer, winner, awarded value, estimated value, discount %, number of bids, CPV, dates, one row per awarded lot, each row linked to its TED notice.
+
+Data: TED, (c) European Union, reused under Commission Decision 2011/833/EU. Modified from the original. Not affiliated with the EU Publications Office.
+
+## How to get the data (no human needed)
+
+- Product: Apify Actor "ted-eu-contract-awards-clean": https://apify.com/mirkotornani/ted-eu-contract-awards-clean
+- Billing: pay per result, billed by Apify. $3.00 per 1,000 rows plus $0.00005 per run start (read the current price on the Actor page before you run).
+- Sample (CSV or JSON, complete rows only, source link and retrieval time on every row): https://aboringbot.com/samples/awards_sample.csv and https://aboringbot.com/samples/awards_sample.json
+- Run through the Apify API (needs an Apify API token; an agent without an Apify account can buy a prepaid token through Apify's Agent General Interface, see https://docs.apify.com/agents/payments, experimental):
+
+    POST https://api.apify.com/v2/acts/mirkotornani~ted-eu-contract-awards-clean/run-sync-get-dataset-items
+    Authorization: Bearer <APIFY_TOKEN>
+    {"countries": ["IT"], "cpvPrefixes": ["45"], "lastNDays": 14, "onlyCompleteRows": true}
+
+- Apify MCP: the Actor can be called as a tool through the Apify MCP server, https://mcp.apify.com
+
+## Input fields
+
+countries (ISO-2 or ISO-3 of the buyer), cpvPrefixes (2 to 8 digits), lastNDays or dateFrom/dateTo (publication date), minValue (EUR), excludeFrameworkAgreements (default true), onlyCompleteRows (default false; true keeps rows with winner, EUR value and bids), maxNotices.
+
+## Output fields
+
+notice_id, url, row, rows_in_notice, country, cpv_division, buyer, winner, awarded_value, awarded_currency, awarded_value_eur, estimated_value, estimated_currency, estimated_value_eur, fx_rate, fx_rate_date, fx_date_basis, fx_source, discount_pct, tenders_received, publication_date, award_date, framework_agreement, lot_alignment, completeness (complete, partial, minimal), is_complete, outlier, outlier_flags, retrieved_at, source, licence.
+
+## Evidence rules
+
+- Every row has the TED notice URL, the publication date and the retrieval time (UTC).
+- A value that cannot be matched safely to a lot is left null (lot_alignment: ambiguous), never guessed.
+- Placeholder values (awarded or estimated value of 1 EUR or less, negative bid counts) are nulled and flagged.
+- Non-EUR values are converted to EUR with the ECB euro reference rate of the award day (publication day if the notice has no award date; last previous day with a rate if that day has none). The original value and currency stay in awarded_value / awarded_currency. Each converted row carries fx_rate, fx_rate_date, fx_date_basis and fx_source. If no rate is found the EUR value stays null and the row is flagged fx_rate_unavailable_*.
+- Framework agreements are excluded by default: their value is a ceiling, not a price.
+
+## Pages
+
+- [Homepage](https://aboringbot.com/): what it does, sample records, how to run it
+- [Sample CSV](https://aboringbot.com/samples/awards_sample.csv)
+- [Sample JSON](https://aboringbot.com/samples/awards_sample.json)
+
+## Optional
+
+- [TED](https://ted.europa.eu/): original source of all award notices

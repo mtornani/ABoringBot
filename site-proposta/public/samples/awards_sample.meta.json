@@ -1,0 +1,21 @@
+{
+ "rows": 155,
+ "input": {
+  "countries": [
+   "IT",
+   "ES",
+   "DE",
+   "PL"
+  ],
+  "cpvPrefixes": [
+   "45",
+   "72"
+  ],
+  "excludeFrameworkAgreements": true,
+  "fxCacheDir": "/workspace/aboringbot/ABoringBot/tools/../cache/fx",
+  "dateFrom": "2026-11-24",
+  "dateTo": "2026-12-09"
+ },
+ "generated_at": "2026-12-10T09:11:34+00:00",
+ "note": "Complete rows without outlier flags, framework agreements excluded. Non-EUR values converted with the ECB euro reference rate of the award day (publication day if no award date). Source: TED, European Union; modified from the original."
+}
