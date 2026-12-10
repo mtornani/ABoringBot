@@ -1,0 +1,17 @@
+{
+  "title": "TED award search",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "countries": {"title": "Buyer countries", "type": "array", "editor": "stringList", "description": "ISO-2 (IT, ES, DE…) or ISO-3 (ITA…) codes of the contracting authority's country.", "prefill": ["IT", "ES", "DE"], "default": ["IT", "ES", "DE"]},
+    "cpvPrefixes": {"title": "CPV prefixes", "type": "array", "editor": "stringList", "description": "CPV code prefixes, 2–8 digits. 45 = construction works, 72 = IT services.", "prefill": ["45", "72"], "default": ["45", "72"]},
+    "lastNDays": {"title": "Last N days", "type": "integer", "description": "Publication window ending today. Ignored if 'Date from' is set.", "default": 7, "minimum": 1, "maximum": 366},
+    "dateFrom": {"title": "Date from (publication)", "type": "string", "editor": "datepicker", "description": "YYYY-MM-DD. Overrides 'Last N days'."},
+    "dateTo": {"title": "Date to (publication)", "type": "string", "editor": "datepicker", "description": "YYYY-MM-DD. Defaults to today."},
+    "minValue": {"title": "Minimum awarded value (EUR)", "type": "integer", "description": "Keep only rows with an awarded value in EUR at or above this amount. Rows without a EUR value are dropped when set.", "minimum": 0},
+    "excludeFrameworkAgreements": {"title": "Exclude framework agreements", "type": "boolean", "description": "Framework 'values' are ceilings, not real spend; excluded by default.", "default": true},
+    "onlyCompleteRows": {"title": "Only complete rows", "type": "boolean", "description": "Keep only rows with winner, EUR awarded value and number of bids.", "default": false},
+    "maxNotices": {"title": "Max notices (safety cap)", "type": "integer", "description": "Optional cap on notices fetched from TED.", "minimum": 1}
+  },
+  "required": []
+}

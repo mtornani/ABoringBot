@@ -1,0 +1,18 @@
+{
+  "actorSpecification": 1,
+  "name": "ted-eu-contract-awards-clean",
+  "title": "EU Contract Awards (TED): Winners, Discount % & Bids",
+  "description": "EU contract awards from TED, cleaned: one row per lot with buyer, winner, awarded vs estimated value, discount %, bids, CPV and dates. Ready example: Italy, CPV 45 (construction works), last 7 days, complete rows. Every row links to the official notice. Pay per row.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "output": "./output_schema.json"
+}
